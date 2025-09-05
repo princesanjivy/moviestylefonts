@@ -1,10 +1,7 @@
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:msf/constants.dart';
-import 'package:msf/firebase_keys.dart' as creds;
 import 'package:msf/helpers/show_interstitial_ad.dart';
 import 'package:msf/pages/home.dart';
 
@@ -22,17 +19,6 @@ void main() async {
   //   ),
   // );
   MobileAds.instance.initialize();
-
-  await Firebase.initializeApp(
-    options: FirebaseOptions(
-      apiKey: creds.apiKey,
-      appId: creds.appId,
-      messagingSenderId: creds.messagingSenderId,
-      projectId: creds.projectId,
-    ),
-  );
-  FirebaseMessaging.instance.subscribeToTopic("all"); // For Notification
-
   FullScreenAd object = FullScreenAd(); // Load Ad
 
   runApp(MyApp());
